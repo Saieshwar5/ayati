@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ayati-space-title" content="Machine Learning, from first principles">
+<meta name="ayati-space-summary" content="An interactive introduction to machine learning with hands-on playgrounds.">
+<title>Machine Learning, from first principles</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html"><span class="dot"></span>ML · first principles</a>
+    <nav class="nav">
+      <a href="./index.html" class="active">Overview</a>
+      <a href="./supervised.html">Regression</a>
+      <a href="./classification.html">Classification</a>
+      <a href="./workflow.html">Workflow</a>
+      <button type="button" class="ask-btn" data-ayati-action="chat.open" data-ayati-id="ask-ml" data-ayati-context="The user is learning machine learning from first principles and can ask questions." data-ayati-placeholder="Ask anything about machine learning…">Ask</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">An interactive introduction</p>
+    <h1>Machine learning,<br>from first principles.</h1>
+    <p class="lede">Machine learning is how we get computers to find patterns in data — and then use those patterns to make predictions on data they've never seen. No magic. Just math you can watch and touch.</p>
+  </section>
+
+  <section class="section">
+    <h2>The one idea that changes everything</h2>
+    <p class="sub">In traditional programming, <em>you</em> write the rules. In machine learning, the computer <em>learns</em> the rules from examples.</p>
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-title">Traditional programming</div>
+        <div class="flow-row">
+          <span class="chip">Rules<small>you write</small></span>
+          <span class="op">+</span>
+          <span class="chip">Data</span>
+          <span class="op">→</span>
+          <span class="chip accent">Answers</span>
+        </div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-title">Machine learning</div>
+        <div class="flow-row">
+          <span class="chip">Data</span>
+          <span class="op">+</span>
+          <span class="chip">Answers</span>
+          <span class="op">→</span>
+          <span class="chip accent">Rules<small>the model learns</small></span>
+        </div>
+      </div>
+    </div>
+    <p class="note">Once the rules are learned, they <em>generalize</em>: new data goes in, a prediction comes out. That's the whole game.</p>
+  </section>
+
+  <section class="section">
+    <h2>Three ways to learn</h2>
+    <p class="sub">Every machine learning problem is one of these three. Tap each to see what it does.</p>
+    <div class="tabs" id="typeTabs">
+      <button type="button" class="tab active" data-tab="supervised">Supervised</button>
+      <button type="button" class="tab" data-tab="unsupervised">Unsupervised</button>
+      <button type="button" class="tab" data-tab="reinforcement">Reinforcement</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-supervised">
+      <h3>Supervised learning</h3>
+      <p>You give the model <strong>examples with known answers</strong> (labels). It learns the rule that maps inputs to answers, then predicts answers for new inputs.</p>
+      <span class="tag">input → label</span><span class="tag">predict</span><span class="tag">regression &amp; classification</span>
+      <p style="margin-top:12px"><strong>Everyday example:</strong> showing a model photos of cats and dogs (with labels) until it can label a new photo on its own.</p>
+    </div>
+    <div class="tab-panel" id="panel-unsupervised">
+      <h3>Unsupervised learning</h3>
+      <p>You give the model <strong>data with no answers</strong>. It finds structure on its own — grouping similar things, or compressing the data.</p>
+      <span class="tag">input → structure</span><span class="tag">cluster</span><span class="tag">compress</span>
+      <p style="margin-top:12px"><strong>Everyday example:</strong> a store grouping customers by buying habits to discover segments nobody told it about.</p>
+    </div>
+    <div class="tab-panel" id="panel-reinforcement">
+      <h3>Reinforcement learning</h3>
+      <p>An <strong>agent</strong> takes actions in an environment and gets rewards or penalties. It learns a strategy that maximizes total reward over time.</p>
+      <span class="tag">action → reward</span><span class="tag">trial &amp; error</span>
+      <p style="margin-top:12px"><strong>Everyday example:</strong> a game-playing agent that starts by flailing and ends by beating grandmasters.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Learn by touching it</h2>
+    <p class="sub">Reading helps. Doing sticks. These three playgrounds let you watch the core ideas happen with your own hands.</p>
+    <div class="path-grid">
+      <a class="path-card" href="./supervised.html">
+        <span class="num">01 · Regression</span>
+        <h3>Drag points, watch a line learn</h3>
+        <p>Move data points and see the model refit instantly. Feel what "loss" means.</p>
+        <span class="go">Open the playground →</span>
+      </a>
+      <a class="path-card" href="./classification.html">
+        <span class="num">02 · Classification</span>
+        <h3>Train a model live</h3>
+        <p>Place two classes of points and watch a model learn to separate them, epoch by epoch.</p>
+        <span class="go">Open the playground →</span>
+      </a>
+      <a class="path-card" href="./workflow.html">
+        <span class="num">03 · The workflow</span>
+        <h3>From data to deployment</h3>
+        <p>Walk the five stages every real ML project moves through — and why each one matters.</p>
+        <span class="go">Open the workflow →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="next-steps">
+    <h3>Where do you want to go next?</h3>
+    <p>Pick a direction and I'll build it out for you.</p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" data-ayati-action="agent.request" data-ayati-id="next-regression" data-ayati-request="Expand the regression playground into a fuller lesson: add a noise slider, show the loss curve over training, and explain overfitting vs underfitting with a live demo." data-ayati-context="The user is on the ML overview and wants to go deeper into regression.">Go deeper into regression</button>
+      <button type="button" class="btn" data-ayati-action="agent.request" data-ayati-id="next-glossary" data-ayati-request="Add a searchable glossary of machine learning terms (feature, label, model, training, loss, gradient descent, overfitting, accuracy) with short plain-language definitions." data-ayati-context="The user is on the ML overview and wants a reference glossary.">Add a terms glossary</button>
+      <button type="button" class="btn" data-ayati-action="agent.request" data-ayati-id="next-path" data-ayati-request="Create a structured learning path for a complete beginner: a step-by-step curriculum with the concepts, the math needed, and the first projects to build." data-ayati-context="The user is on the ML overview and wants a full beginner curriculum.">Build me a learning path</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Machine learning, from first principles · an interactive introduction</footer>
+
+<script>
+const tabs=document.querySelectorAll('#typeTabs .tab');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+t.dataset.tab).classList.add('active');
+}));
+</script>
+</body>
+</html>

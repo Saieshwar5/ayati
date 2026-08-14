@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regression playground · Machine Learning</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html"><span class="dot"></span>ML · first principles</a>
+    <nav class="nav">
+      <a class="prev" data-ayati-navigation="previous" href="./index.html">← Overview</a>
+      <a href="./supervised.html" class="active">Regression</a>
+      <a href="./classification.html">Classification</a>
+      <a href="./workflow.html">Workflow</a>
+      <button type="button" class="ask-btn" data-ayati-action="chat.open" data-ayati-id="ask-regression" data-ayati-context="The user is in the regression playground and can ask questions about it." data-ayati-placeholder="Ask about regression, loss, or the line…">Ask</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Playground 01 · Supervised learning</p>
+  <h1 style="font-size:clamp(28px,4.5vw,44px);letter-spacing:-.04em;margin:0 0 10px">Regression: a line that learns</h1>
+  <p class="lede" style="max-width:720px">Each dot is a <strong>training example</strong> — its horizontal position is a <strong>feature</strong> <code>x</code>, its height is the <strong>label</strong> <code>y</code>. The model's job is to find the straight line that best predicts <code>y</code> from <code>x</code>. <strong>Drag the dots.</strong> Watch the line and the loss react instantly.</p>
+
+  <div class="playground" style="margin-top:26px">
+    <div class="panel">
+      <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>training example (x, y)</span><span><span class="sw" style="background:var(--green)"></span>the learned line</span></div>
+      <canvas id="plot" width="720" height="440"></canvas>
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" class="btn small" id="addBtn">+ Add random point</button>
+        <button type="button" class="btn small" id="resetBtn">Reset data</button>
+        <button type="button" class="btn small" id="clearBtn">Clear all</button>
+        <label style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-left:auto">
+          <input type="checkbox" id="residToggle" checked> show errors
+        </label>
+      </div>
+      <p class="hint">The dashed lines are the <strong>errors</strong> — how far each prediction misses. The model "learns" by choosing the line that makes the total error as small as possible.</p>
+    </div>
+
+    <div class="panel">
+      <h3>What the model found</h3>
+      <div class="stat"><span class="k">Equation</span><span class="v" id="eq">y = —</span></div>
+      <div class="stat"><span class="k">Slope m</span><span class="v" id="slope">—</span></div>
+      <div class="stat"><span class="k">Intercept b</span><span class="v" id="intercept">—</span></div>
+      <div class="stat"><span class="k">Examples</span><span class="v" id="count">0</span></div>
+      <div class="stat"><span class="k">Loss (total error)</span><span class="v" id="loss">—</span></div>
+      <p class="hint" style="margin-top:12px"><strong>Loss</strong> = sum of the squared errors. Smaller is better. The line you see is the one with the smallest possible loss for the current dots — that's what "training" computes.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>What you're actually watching</h2>
+    <ul style="color:#4a4942;max-width:720px;padding-left:20px">
+      <li><strong>Features and labels.</strong> <code>x</code> is what we know, <code>y</code> is what we want to predict. The model learns the relationship between them.</li>
+      <li><strong>Prediction.</strong> For any new <code>x</code>, the line gives a predicted <code>y</code> — even for <code>x</code> values you never showed it.</li>
+      <li><strong>Loss drives learning.</strong> Training is just "find the line that minimizes loss." Here you can see the answer instantly; real training searches for it step by step.</li>
+      <li><strong>One outlier changes everything.</strong> Drag a dot far from the others and watch the whole line swing. Real data is messy — that's why real models need care.</li>
+    </ul>
+  </section>
+
+  <section class="next-steps">
+    <h3>Keep going</h3>
+    <p>This was a straight line. Real relationships are rarely straight.</p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" data-ayati-action="agent.request" data-ayati-id="reg-next-curve" data-ayati-request="Upgrade this regression playground to fit curves, not just lines: add a polynomial degree slider, show the loss curve over training, and add a live overfitting vs underfitting demo." data-ayati-context="The user finished the linear regression playground and wants to go further.">Fit curves &amp; see overfitting</button>
+      <button type="button" class="btn" data-ayati-action="agent.request" data-ayati-id="reg-next-class" data-ayati-request="Take me to the classification playground so I can see a model learn to separate two classes." data-ayati-context="The user finished the regression playground and wants to move to classification.">Try classification next</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Machine learning, from first principles · Regression playground</footer>
+
+<script>
+const canvas=document.getElementById('plot');
+const ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,PAD=46;
+const xMin=0,xMax=1,yMin=0,yMax=1;
+const cx=x=>PAD+(x-xMin)/(xMax-xMin)*(W-2*PAD);
+const cy=y=>H-PAD-(y-yMin)/(yMax-yMin)*(H-2*PAD);
+const ix=px=>(px-PAD)/(W-2*PAD)*(xMax-xMin)+xMin;
+const iy=py=>yMax-(py-PAD)/(H-2*PAD)*(yMax-yMin);
+
+let points=[];
+let dragging=null;
+const showResid=document.getElementById('residToggle');
+
+function seed(){
+  points=[];
+  for(let i=0;i<9;i++){
+    const x=0.08+0.84*Math.random();
+    const y=0.24+0.55*x+(Math.random()-0.5)*0.20;
+    points.push({x,y});
+  }
+}
+function fit(){
+  const n=points.length;
+  if(n<2)return null;
+  let sx=0,sy=0,sxy=0,sxx=0;
+  for(const p of points){sx+=p.x;sy+=p.y;sxy+=p.x*p.y;sxx+=p.x*p.x;}
+  const denom=n*sxx-sx*sx;
+  if(Math.abs(denom)<1e-9)return null;
+  const m=(n*sxy-sx*sy)/denom;
+  const b=(sy-m*sx)/n;
+  return {m,b};
+}
+function loss(m,b){let s=0;for(const p of points){const e=p.y-(m*p.x+b);s+=e*e;}return s;}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='#efece2';ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){
+    const x=g/4,y=g/4;
+    ctx.beginPath();ctx.moveTo(cx(x),PAD);ctx.lineTo(cx(x),H-PAD);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(PAD,cy(y));ctx.lineTo(W-PAD,cy(y));ctx.stroke();
+  }
+  // axes labels
+  ctx.fillStyle='#b3b0a6';ctx.font='12px ui-monospace,monospace';ctx.textAlign='center';
+  for(let g=0;g<=4;g++){ctx.fillText((g/4).toFixed(2),cx(g/4),H-PAD+18);}
+  ctx.textAlign='right';
+  for(let g=0;g<=4;g++){ctx.fillText((g/4).toFixed(2),PAD-8,cy(g/4)+4);}
+  ctx.fillStyle='#8a887f';ctx.textAlign='left';ctx.font='12px ui-monospace,monospace';
+  ctx.fillText('feature x →',W-PAD-90,H-PAD+18);
+  ctx.save();ctx.translate(16,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('label y →',0,0);ctx.restore();
+
+  const f=fit();
+  // residuals
+  if(f&&showResid.checked){
+    ctx.strokeStyle='rgba(229,72,77,.55)';ctx.setLineDash([4,4]);ctx.lineWidth=1.5;
+    for(const p of points){
+      const py=f.m*p.x+f.b;
+      ctx.beginPath();ctx.moveTo(cx(p.x),cy(p.y));ctx.lineTo(cx(p.x),cy(py));ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+  // line
+  if(f){
+    ctx.strokeStyle='var(--green)';ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(cx(xMin),cy(f.m*xMin+f.b));
+    ctx.lineTo(cx(xMax),cy(f.m*xMax+f.b));
+    ctx.stroke();
+  }
+  // points
+  for(const p of points){
+    ctx.beginPath();ctx.arc(cx(p.x),cy(p.y),7,0,Math.PI*2);
+    ctx.fillStyle='var(--accent)';ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+  updateStats(f);
+}
+
+function updateStats(f){
+  document.getElementById('count').textContent=points.length;
+  if(f){
+    document.getElementById('slope').textContent=f.m.toFixed(3);
+    document.getElementById('intercept').textContent=f.b.toFixed(3);
+    document.getElementById('eq').textContent='y = '+f.m.toFixed(2)+'·x + '+f.b.toFixed(2);
+    document.getElementById('loss').textContent=loss(f.m,f.b).toFixed(3);
+  }else{
+    document.getElementById('slope').textContent='—';
+    document.getElementById('intercept').textContent='—';
+    document.getElementById('eq').textContent='y = —';
+    document.getElementById('loss').textContent='—';
+  }
+}
+
+function hit(px,py){
+  for(let i=points.length-1;i>=0;i--){
+    const p=points[i];
+    const dx=cx(p.x)-px,dy=cy(p.y)-py;
+    if(dx*dx+dy*dy<=12*12)return i;
+  }
+  return -1;
+}
+function pos(e){
+  const r=canvas.getBoundingClientRect();
+  const px=(e.clientX-r.left)*(W/r.width);
+  const py=(e.clientY-r.top)*(H/r.height);
+  return {px,py};
+}
+canvas.addEventListener('pointerdown',e=>{
+  const {px,py}=pos(e);
+  const i=hit(px,py);
+  if(i>=0){dragging=i;canvas.setPointerCapture(e.pointerId);}
+});
+canvas.addEventListener('pointermove',e=>{
+  if(dragging===null)return;
+  const {px,py}=pos(e);
+  points[dragging].x=Math.max(xMin,Math.min(xMax,ix(px)));
+  points[dragging].y=Math.max(yMin,Math.min(yMax,iy(py)));
+  draw();
+});
+canvas.addEventListener('pointerup',()=>{dragging=null;});
+canvas.addEventListener('pointercancel',()=>{dragging=null;});
+
+document.getElementById('addBtn').addEventListener('click',()=>{
+  points.push({x:0.08+0.84*Math.random(),y:0.1+0.8*Math.random()});
+  draw();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{seed();draw();});
+document.getElementById('clearBtn').addEventListener('click',()=>{points=[];draw();});
+showResid.addEventListener('change',draw);
+
+seed();draw();
+</script>
+</body>
+</html>

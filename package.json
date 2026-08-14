@@ -1,0 +1,42 @@
+{
+  "name": "ayati-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ayati-runtime": "dist/src/cli.js",
+    "ayati-dev": "dist/src/dev.js",
+    "ayati-surface": "dist/src/surface-command.js"
+  },
+  "files": [
+    "dist/src",
+    "examples",
+    "surface",
+    "web",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:web": "npm run build && node dist/src/build-web.js",
+    "dev": "npm run build && node dist/src/dev.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit && node --check surface/spaces/home/app.js",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^7.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/ws": "^8.18.0",
+    "typescript": "^5.9.0"
+  }
+}

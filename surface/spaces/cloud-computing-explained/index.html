@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ayati-space-title" content="Cloud Computing Explained">
+<meta name="ayati-space-summary" content="An interactive guide to cloud computing: what it is, how it works, service and deployment models, benefits, and real-world examples.">
+<title>Cloud Computing Explained</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot">☁</span> Cloud Computing</div>
+    <nav class="nav">
+      <a href="index.html" class="active">Overview</a>
+      <a href="models.html">Models</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="disadvantages.html">Drawbacks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Beginner-friendly guide</span>
+    <h1>What is <span class="grad">cloud computing</span>?</h1>
+    <p class="lede">Cloud computing is the on-demand delivery of computing power, storage, databases, networking, and software over the internet — so you pay only for what you use, without owning the hardware.</p>
+    <div class="chips">
+      <span class="chip">☁️ On-demand</span>
+      <span class="chip">💳 Pay-as-you-go</span>
+      <span class="chip">🌍 Anywhere access</span>
+      <span class="chip">📈 Scales instantly</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="def">
+      <span class="ico">💡</span>
+      <p><strong>In one sentence:</strong> instead of buying and maintaining your own servers, you rent computing resources from a provider (like AWS, Microsoft Azure, or Google Cloud) over the internet, and scale them up or down whenever you need.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">A simple analogy</h2>
+    <p class="sub">Think of the cloud like electricity from a power grid.</p>
+    <div class="analogy">
+      <div class="side">
+        <h4>🏠 Old way (on-premises)</h4>
+        <p>You buy a generator, fuel it, maintain it, and pay for it even when you're not using full power.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="side">
+        <h4>☁️ Cloud way</h4>
+        <p>You plug into a shared grid and pay only for the electricity you actually use. Need more? Just draw more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Why it matters</h2>
+    <p class="sub">The cloud powers almost everything you use online — from streaming and email to banking and AI.</p>
+    <div class="grid g3">
+      <div class="benefit"><div class="ico">⚡</div><h3>Speed</h3><p>Launch servers and apps in minutes instead of weeks of hardware setup.</p></div>
+      <div class="benefit"><div class="ico">💰</div><h3>Cost</h3><p>No big upfront hardware bills — pay only for what you consume.</p></div>
+      <div class="benefit"><div class="ico">📈</div><h3>Scale</h3><p>Grow from 10 users to 10 million without buying new machines.</p></div>
+      <div class="benefit"><div class="ico">🌍</div><h3>Global reach</h3><p>Serve users worldwide from data centers close to them.</p></div>
+      <div class="benefit"><div class="ico">🛡️</div><h3>Reliability</h3><p>Providers back up data and keep services running across regions.</p></div>
+      <div class="benefit"><div class="ico">🔐</div><h3>Security</h3><p>Enterprise-grade encryption, monitoring, and compliance built in.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">The three service models</h2>
+    <p class="sub">Cloud services come in three main flavors, depending on how much you manage yourself.</p>
+    <div class="grid g3">
+      <div class="card model">
+        <span class="badge b-iaas">I</span>
+        <div><h3>IaaS</h3><p>Rent raw infrastructure — virtual servers, storage, networking. You manage the software.</p><span class="tag">Infrastructure as a Service</span></div>
+      </div>
+      <div class="card model">
+        <span class="badge b-paas">P</span>
+        <div><h3>PaaS</h3><p>A ready platform to build and deploy apps. The provider handles servers and OS.</p><span class="tag">Platform as a Service</span></div>
+      </div>
+      <div class="card model">
+        <span class="badge b-saas">S</span>
+        <div><h3>SaaS</h3><p>Fully finished software you use in a browser — like Gmail or Netflix.</p><span class="tag">Software as a Service</span></div>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:14.5px">Want the full comparison? <a href="models.html">Dive into the models →</a></p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Where the cloud lives</h2>
+    <p class="sub">Cloud resources run in massive data centers organized into regions and availability zones around the world.</p>
+    <div class="grid g3">
+      <div class="benefit"><div class="ico">🏢</div><h3>Data centers</h3><p>Buildings full of servers, storage, and networking gear.</p></div>
+      <div class="benefit"><div class="ico">🗺️</div><h3>Regions</h3><p>Geographic areas (e.g. US East, Europe) hosting cloud services.</p></div>
+      <div class="benefit"><div class="ico">🔄</div><h3>Availability zones</h3><p>Isolated data centers in a region for redundancy and failover.</p></div>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:14.5px">Curious how it all fits together? <a href="how-it-works.html">See how the cloud works →</a></p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Quick glossary</h2>
+    <p class="sub">Tap a term to expand its meaning.</p>
+    <details><summary>Virtualization</summary><p>The technology that lets one physical server run many isolated "virtual machines," which is the foundation of the cloud.</p></details>
+    <details><summary>Scalability</summary><p>The ability to automatically add or remove resources as demand changes.</p></details>
+    <details><summary>Serverless</summary><p>Running code without managing servers at all — the provider handles everything and you pay per execution.</p></details>
+    <details><summary>Hybrid cloud</summary><p>Combining your own private infrastructure with public cloud services.</p></details>
+  </section>
+
+  <section class="block next">
+    <h2>Keep exploring</h2>
+    <p>Pick a path to go deeper, or ask me anything about cloud computing.</p>
+    <div class="row">
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="explore-models" data-ayati-request="Explain the differences between IaaS, PaaS, and SaaS with concrete examples and when to choose each." data-ayati-context="User is learning cloud computing basics on the overview page">Compare IaaS, PaaS &amp; SaaS</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="explore-how" data-ayati-request="Explain step by step how cloud computing actually works under the hood, including virtualization, data centers, and regions." data-ayati-context="User is learning cloud computing basics on the overview page">How the cloud works</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="explore-benefits" data-ayati-request="Explain the main benefits and trade-offs of moving to the cloud, including costs, security, and common pitfalls." data-ayati-context="User is learning cloud computing basics on the overview page">Benefits &amp; trade-offs</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>☁️ Cloud Computing Explained</span>
+    <span>An interactive learning space</span>
+  </div>
+</footer>
+
+<button type="button" class="chatbtn" data-ayati-action="chat.open" data-ayati-id="chat-overview" data-ayati-context="User is on the cloud computing overview page" data-ayati-placeholder="Ask me anything about cloud computing…">
+  <span class="pulse"></span> Ask about the cloud
+</button>
+
+<script src="./app.js"></script>
+</body>
+</html>

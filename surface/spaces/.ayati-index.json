@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "spaces": {
+    "home": {
+      "directory": "home",
+      "finalized": true
+    },
+    "untitled-space": {
+      "directory": "cloud-computing-explained",
+      "finalized": true
+    },
+    "untitled-space-2": {
+      "directory": "machine-learning-from-first-principles",
+      "finalized": true
+    }
+  }
+}

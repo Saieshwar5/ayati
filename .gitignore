@@ -1,0 +1,22 @@
+# Secrets and local configuration
+.env
+.env.*
+
+# Built artifacts and test output
+/dist/
+/dist-web/
+/dist-surface/
+/node_modules/
+/coverage/
+*.log
+
+# Managed agent state
+/.agents/
+/.codex/
+/.ayati/
+/project/
+
+# Editor and operating-system files
+.DS_Store
+*.swp
+*~

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classification playground · Machine Learning</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html"><span class="dot"></span>ML · first principles</a>
+    <nav class="nav">
+      <a class="prev" data-ayati-navigation="previous" href="./supervised.html">← Regression</a>
+      <a href="./supervised.html">Regression</a>
+      <a href="./classification.html" class="active">Classification</a>
+      <a href="./workflow.html">Workflow</a>
+      <button type="button" class="ask-btn" data-ayati-action="chat.open" data-ayati-id="ask-class" data-ayati-context="The user is in the classification playground and can ask questions about it." data-ayati-placeholder="Ask about classification, training, or the boundary…">Ask</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Playground 02 · Supervised learning</p>
+  <h1 style="font-size:clamp(28px,4.5vw,44px);letter-spacing:-.04em;margin:0 0 10px">Classification: a model that trains live</h1>
+  <p class="lede" style="max-width:720px">Two classes of points — <span style="color:var(--red);font-weight:700">red</span> and <span style="color:var(--blue);font-weight:700">blue</span>. Pick a class, then <strong>click on the canvas</strong> to add points. The model learns a <strong>decision boundary</strong> that separates them — and you can watch it learn, epoch by epoch.</p>
+
+  <div class="playground" style="margin-top:26px">
+    <div class="panel">
+      <div class="btn-row" style="margin-bottom:12px">
+        <button type="button" class="btn small active" id="redBtn" style="background:var(--red);border-color:var(--red);color:#fff">● Add red</button>
+        <button type="button" class="btn small" id="blueBtn" style="background:var(--blue);border-color:var(--blue);color:#fff">● Add blue</button>
+        <button type="button" class="btn small" id="genBtn">Auto-generate clusters</button>
+        <button type="button" class="btn small" id="clearBtn">Clear</button>
+        <button type="button" class="btn small" id="trainBtn">↻ Retrain</button>
+      </div>
+      <canvas id="plot" width="720" height="440"></canvas>
+      <p class="hint" style="margin-top:12px">The <strong>line</strong> is the decision boundary: points on one side are predicted red, the other side blue. The <strong>shaded region</strong> shows the model's confidence. Watch the boundary settle as loss falls.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Training in progress</h3>
+      <div class="stat"><span class="k">Status</span><span class="v" id="status">idle</span></div>
+      <div class="stat"><span class="k">Epoch</span><span class="v" id="epoch">0</span></div>
+      <div class="stat"><span class="k">Loss</span><span class="v" id="loss">—</span></div>
+      <div class="stat"><span class="k">Accuracy</span><span class="v" id="acc">—</span></div>
+      <div class="stat"><span class="k">Points</span><span class="v" id="count">0</span></div>
+      <h3 style="margin-top:16px">Loss over training</h3>
+      <canvas id="lossChart" width="268" height="120"></canvas>
+      <p class="hint" style="margin-top:10px"><strong>Loss</strong> measures how wrong the model is. Training is gradient descent: repeatedly nudge the boundary in the direction that reduces loss. When loss stops falling, the model has converged.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>What you're actually watching</h2>
+    <ul style="color:#4a4942;max-width:720px;padding-left:20px">
+      <li><strong>Features → class.</strong> Each point has two features (its x and y position) and a class label (red or blue). The model learns a rule from features to class.</li>
+      <li><strong>Training is iterative.</strong> The model doesn't solve it in one step. It starts clueless and improves a little each epoch, guided by the loss.</li>
+      <li><strong>Gradient descent.</strong> Each nudge moves the boundary "downhill" on the loss surface. That's the engine behind most modern machine learning.</li>
+      <li><strong>Separable vs messy.</strong> Try two clean clusters, then scatter points so they overlap. The boundary gets worse — and accuracy drops. Real data is usually messy.</li>
+    </ul>
+  </section>
+
+  <section class="next-steps">
+    <h3>Keep going</h3>
+    <p>This boundary is a straight line. What if the classes aren't linearly separable?</p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" data-ayati-action="agent.request" data-ayati-id="class-next-nonlinear" data-ayati-request="Upgrade this classification playground to handle non-linear boundaries: add a kernel or a small neural network so the model can learn curved boundaries, and let me toggle between linear and non-linear." data-ayati-context="The user finished the linear classification playground and wants non-linear boundaries.">Learn curved boundaries</button>
+      <button type="button" class="btn" data-ayati-action="agent.request" data-ayati-id="class-next-workflow" data-ayati-request="Take me to the workflow page to see the full machine learning pipeline from data to deployment." data-ayati-context="The user finished the classification playground and wants to see the workflow.">See the full workflow</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Machine learning, from first principles · Classification playground</footer>
+
+<script>
+const canvas=document.getElementById('plot');
+const ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,PAD=46;
+const xMin=0,xMax=1,yMin=0,yMax=1;
+const cx=x=>PAD+(x-xMin)/(xMax-xMin)*(W-2*PAD);
+const cy=y=>H-PAD-(y-yMin)/(yMax-yMin)*(H-2*PAD);
+const ix=px=>(px-PAD)/(W-2*PAD)*(xMax-xMin)+xMin;
+const iy=py=>yMax-(py-PAD)/(H-2*PAD)*(yMax-yMin);
+
+let pts=[]; // {x,y,cls} cls 0=red,1=blue
+let mode=0;
+let w=[0,0,0];
+let lossHist=[];
+let epoch=0,training=false;
+const EPOCHS=4000,LR=8,PER_FRAME=70;
+
+const statusEl=document.getElementById('status');
+const epochEl=document.getElementById('epoch');
+const lossEl=document.getElementById('loss');
+const accEl=document.getElementById('acc');
+const countEl=document.getElementById('count');
+const lc=document.getElementById('lossChart').getContext('2d');
+
+function resetModel(){w=[0,0,0];lossHist=[];epoch=0;}
+
+function step(){
+  const n=pts.length;
+  if(n===0)return;
+  let g=[0,0,0],L=0;
+  for(const p of pts){
+    const z=w[0]+w[1]*p.x+w[2]*p.y;
+    const sig=1/(1+Math.exp(-z));
+    const err=sig-p.cls;
+    g[0]+=err;g[1]+=err*p.x;g[2]+=err*p.y;
+    L+=-(p.cls*Math.log(sig+1e-9)+(1-p.cls)*Math.log(1-sig+1e-9));
+  }
+  w[0]-=LR*g[0]/n;w[1]-=LR*g[1]/n;w[2]-=LR*g[2]/n;
+  lossHist.push(L/n);
+}
+function accuracy(){
+  if(!pts.length)return null;
+  let ok=0;
+  for(const p of pts){
+    const z=w[0]+w[1]*p.x+w[2]*p.y;
+    const pred=1/(1+Math.exp(-z))>0.5?1:0;
+    if(pred===p.cls)ok++;
+  }
+  return ok/pts.length;
+}
+function startTrain(){
+  resetModel();
+  training=true;
+  statusEl.textContent='training…';
+  requestAnimationFrame(trainLoop);
+}
+function trainLoop(){
+  if(!training)return;
+  for(let i=0;i<PER_FRAME;i++){if(epoch<EPOCHS){step();epoch++;}}
+  draw();
+  if(epoch>=EPOCHS){training=false;statusEl.textContent='converged';}
+  else requestAnimationFrame(trainLoop);
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='#efece2';ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){
+    const x=g/4,y=g/4;
+    ctx.beginPath();ctx.moveTo(cx(x),PAD);ctx.lineTo(cx(x),H-PAD);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(PAD,cy(y));ctx.lineTo(W-PAD,cy(y));ctx.stroke();
+  }
+  // confidence shading
+  if(Math.abs(w[2])>1e-9){
+    for(let px=PAD;px<W-PAD;px+=6){
+      const x=ix(px);
+      const yb=-(w[0]+w[1]*x)/w[2];
+      const py=cy(yb);
+      ctx.fillStyle='rgba(47,111,237,.10)';
+      ctx.fillRect(px,PAD,6,py-PAD);
+      ctx.fillStyle='rgba(229,72,77,.10)';
+      ctx.fillRect(px,py,6,H-PAD-py);
+    }
+  }
+  // boundary
+  if(Math.abs(w[2])>1e-9){
+    const y0=-(w[0]+w[1]*xMin)/w[2];
+    const y1=-(w[0]+w[1]*xMax)/w[2];
+    ctx.strokeStyle='#1d1c18';ctx.lineWidth=2.5;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(cx(xMin),cy(y0));ctx.lineTo(cx(xMax),cy(y1));ctx.stroke();
+  }
+  // points
+  for(const p of pts){
+    ctx.beginPath();ctx.arc(cx(p.x),cy(p.y),7,0,Math.PI*2);
+    ctx.fillStyle=p.cls===0?'var(--red)':'var(--blue)';ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+  // labels
+  ctx.fillStyle='#8a887f';ctx.font='12px ui-monospace,monospace';ctx.textAlign='left';
+  ctx.fillText('feature x →',W-PAD-90,H-PAD+18);
+  ctx.save();ctx.translate(16,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('feature y →',0,0);ctx.restore();
+
+  // stats
+  epochEl.textContent=epoch;
+  countEl.textContent=pts.length;
+  if(lossHist.length)lossEl.textContent=lossHist[lossHist.length-1].toFixed(3);
+  const a=accuracy();
+  accEl.textContent=a===null?'—':(a*100).toFixed(0)+'%';
+  drawLossChart();
+}
+function drawLossChart(){
+  const cw=lc.canvas.width,ch=lc.canvas.height;
+  lc.clearRect(0,0,cw,ch);
+  lc.strokeStyle='#efece2';lc.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=ch-i*ch/3;lc.beginPath();lc.moveTo(0,y);lc.lineTo(cw,y);lc.stroke();}
+  if(lossHist.length<2)return;
+  let max=Math.max(...lossHist.slice(0,200));
+  if(max<=0)max=1;
+  const stepN=Math.max(1,Math.floor(lossHist.length/ (cw/2)));
+  lc.strokeStyle='var(--accent)';lc.lineWidth=2;lc.beginPath();
+  for(let i=0;i<lossHist.length;i+=stepN){
+    const x=i/(lossHist.length-1)*(cw-4)+2;
+    const y=ch-4-(lossHist[i]/max)*(ch-8);
+    i===0?lc.moveTo(x,y):lc.lineTo(x,y);
+  }
+  lc.stroke();
+}
+
+function pos(e){
+  const r=canvas.getBoundingClientRect();
+  return {px:(e.clientX-r.left)*(W/r.width),py:(e.clientY-r.top)*(H/r.height)};
+}
+canvas.addEventListener('pointerdown',e=>{
+  const {px,py}=pos(e);
+  pts.push({x:ix(px),y:iy(py),cls:mode});
+  startTrain();
+});
+
+const redBtn=document.getElementById('redBtn'),blueBtn=document.getElementById('blueBtn');
+redBtn.addEventListener('click',()=>{mode=0;redBtn.classList.add('active');blueBtn.classList.remove('active');});
+blueBtn.addEventListener('click',()=>{mode=1;blueBtn.classList.add('active');redBtn.classList.remove('active');});
+document.getElementById('genBtn').addEventListener('click',()=>{
+  pts=[];
+  for(let i=0;i<7;i++)pts.push({x:0.15+0.22*Math.random(),y:0.15+0.22*Math.random(),cls:0});
+  for(let i=0;i<7;i++)pts.push({x:0.63+0.22*Math.random(),y:0.63+0.22*Math.random(),cls:1});
+  startTrain();
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{pts=[];resetModel();training=false;statusEl.textContent='idle';draw();});
+document.getElementById('trainBtn').addEventListener('click',()=>{if(pts.length)startTrain();});
+
+// seed with two clusters
+document.getElementById('genBtn').click();
+</script>
+</body>
+</html>

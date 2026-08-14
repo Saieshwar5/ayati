@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="ayati-space-title" content="Home">
+    <meta name="ayati-space-summary" content="A clean starting space for your next direction.">
+    <title>Home · Ayati</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="home-shell">
+      <span class="eyebrow">Ayati Space</span>
+      <h1>What should we explore?</h1>
+      <p>Open Chat to give Ayati a direction, or continue directly from this surface.</p>
+      <button
+        type="button"
+        data-ayati-action="chat.open"
+        data-ayati-id="home-direction"
+        data-ayati-context="The user is starting from the clean Home space"
+        data-ayati-placeholder="What would you like Ayati to create?"
+      >
+        Start with an idea
+      </button>
+      <button
+        type="button"
+        data-ayati-action="agent.request"
+        data-ayati-id="explore-possibilities"
+        data-ayati-request="Create an interactive overview of useful things we could explore together."
+        data-ayati-context="The user selected a suggested next step from the clean Home space"
+      >
+        Show me what we can explore
+      </button>
+    </main>
+  </body>
+</html>

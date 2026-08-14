@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ML workflow · Machine Learning</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html"><span class="dot"></span>ML · first principles</a>
+    <nav class="nav">
+      <a class="prev" data-ayati-navigation="previous" href="./classification.html">← Classification</a>
+      <a href="./supervised.html">Regression</a>
+      <a href="./classification.html">Classification</a>
+      <a href="./workflow.html" class="active">Workflow</a>
+      <button type="button" class="ask-btn" data-ayati-action="chat.open" data-ayati-id="ask-workflow" data-ayati-context="The user is on the ML workflow page and can ask questions about the pipeline." data-ayati-placeholder="Ask about the ML workflow or any stage…">Ask</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Playground 03 · The pipeline</p>
+  <h1 style="font-size:clamp(28px,4.5vw,44px);letter-spacing:-.04em;margin:0 0 10px">The machine learning workflow</h1>
+  <p class="lede" style="max-width:720px">A real ML project is never just "train a model." It's a pipeline of five stages. Click through each one — and watch the train/test split demo at the end.</p>
+
+  <div class="stepper" id="stepper" style="margin-top:26px">
+    <button type="button" class="step-btn active" data-step="0"><span class="n">1</span>Data</button>
+    <button type="button" class="step-btn" data-step="1"><span class="n">2</span>Split</button>
+    <button type="button" class="step-btn" data-step="2"><span class="n">3</span>Train</button>
+    <button type="button" class="step-btn" data-step="3"><span class="n">4</span>Evaluate</button>
+    <button type="button" class="step-btn" data-step="4"><span class="n">5</span>Deploy</button>
+  </div>
+
+  <div class="panel" style="padding:26px">
+    <div class="step-panel active" id="sp-0">
+      <h3>1 · Collect and clean the data</h3>
+      <p>Everything starts with data. The model can only learn patterns that are actually in the data you give it — <strong>garbage in, garbage out</strong>.</p>
+      <ul>
+        <li><strong>Collect</strong> examples that represent the real world you care about.</li>
+        <li><strong>Clean</strong> them: remove errors, handle missing values, fix inconsistencies.</li>
+        <li><strong>Choose features</strong> — the inputs the model will look at. Good features matter more than a fancy model.</li>
+      </ul>
+      <p style="margin-top:14px">In the playgrounds, you <em>were</em> the data collector: every dot you placed was a training example.</p>
+    </div>
+    <div class="step-panel" id="sp-1">
+      <h3>2 · Split into train and test</h3>
+      <p>You never evaluate a model on the same data it learned from — it would just memorize. So you hold out a slice of data the model <strong>never sees during training</strong>.</p>
+      <ul>
+        <li><strong>Training set</strong> — the model learns from this.</li>
+        <li><strong>Test set</strong> — held out, used only to check how well the model generalizes to new data.</li>
+        <li>A common split is 80% train / 20% test.</li>
+      </ul>
+      <p style="margin-top:14px">This is the difference between "good at the homework" and "good at the exam."</p>
+    </div>
+    <div class="step-panel" id="sp-2">
+      <h3>3 · Train the model</h3>
+      <p>Training is the loop you watched in the classification playground: the model makes predictions, measures its loss, and nudges its parameters to reduce that loss — over and over.</p>
+      <ul>
+        <li>Pick a <strong>model</strong> (a line, a tree, a network) that can express the pattern.</li>
+        <li>Run <strong>gradient descent</strong> to minimize loss on the training set.</li>
+        <li>Watch for <strong>overfitting</strong>: a model that memorizes the training data instead of learning the general pattern.</li>
+      </ul>
+    </div>
+    <div class="step-panel" id="sp-3">
+      <h3>4 · Evaluate on the test set</h3>
+      <p>Now the moment of truth: run the trained model on the held-out test data. This is the honest measure of how it will do on data it has never seen.</p>
+      <ul>
+        <li><strong>Accuracy</strong> — fraction of correct predictions (classification).</li>
+        <li><strong>Loss / error</strong> — how far predictions are off (regression).</li>
+        <li>If train accuracy is high but test accuracy is low, the model <strong>overfit</strong>.</li>
+      </ul>
+      <p style="margin-top:14px">Try the demo below: train on a small slice and watch test accuracy suffer.</p>
+    </div>
+    <div class="step-panel" id="sp-4">
+      <h3>5 · Deploy and monitor</h3>
+      <p>A model that works in the lab must survive the real world. Deployment is where the model starts making predictions for actual users.</p>
+      <ul>
+        <li>Serve predictions fast and reliably (an API, an app, a device).</li>
+        <li><strong>Monitor</strong> — the world changes, and models drift. Real data rarely matches training data forever.</li>
+        <li>Retrain periodically with fresh data to stay accurate.</li>
+      </ul>
+      <p style="margin-top:14px">A model is never "done." It's a living system that needs care.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Why the split matters — try it</h2>
+    <p class="sub">This tiny model learns a pattern from a sample of points. Use the slider to control how much data it trains on, then see how it does on the held-out test set.</p>
+    <div class="panel">
+      <div class="btn-row" style="margin-bottom:14px">
+        <label style="font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px">
+          Train on <input type="range" id="trainPct" min="10" max="90" value="70" style="width:180px"> <span class="v" id="trainPctLbl" style="font-family:var(--mono);font-weight:700">70%</span>
+        </label>
+        <button type="button" class="btn small" id="runDemo">↻ Re-run</button>
+      </div>
+      <div class="bars" id="bars">
+        <div class="bar-col"><div class="val" id="trainVal">—</div><div class="bar" id="trainBar" style="height:0"></div><div class="lbl">Train accuracy</div></div>
+        <div class="bar-col"><div class="val" id="testVal">—</div><div class="bar" id="testBar" style="height:0"></div><div class="lbl">Test accuracy</div></div>
+      </div>
+      <p class="hint" id="demoNote" style="margin-top:14px">Train on very little data and the model can't learn the pattern well. Train on a lot and it generalizes better.</p>
+    </div>
+  </section>
+
+  <section class="next-steps">
+    <h3>Keep going</h3>
+    <p>You've seen the whole arc. What would help you most next?</p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" data-ayati-action="agent.request" data-ayati-id="wf-next-glossary" data-ayati-request="Add a searchable glossary of machine learning terms (feature, label, model, training, loss, gradient descent, overfitting, accuracy, epoch, test set) with short plain-language definitions." data-ayati-context="The user finished the workflow page and wants a reference glossary.">Add a terms glossary</button>
+      <button type="button" class="btn" data-ayati-action="agent.request" data-ayati-id="wf-next-curriculum" data-ayati-request="Create a structured learning path for a complete beginner: a step-by-step curriculum with the concepts, the math needed, and the first projects to build." data-ayati-context="The user finished the workflow page and wants a full beginner curriculum.">Build me a learning path</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Machine learning, from first principles · The workflow</footer>
+
+<script>
+// stepper
+const stepBtns=document.querySelectorAll('#stepper .step-btn');
+function showStep(i){
+  stepBtns.forEach((b,j)=>b.classList.toggle('active',j===i));
+  document.querySelectorAll('.step-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+stepBtns.forEach(b=>b.addEventListener('click',()=>showStep(+b.dataset.step)));
+
+// train/test demo
+const trainPct=document.getElementById('trainPct');
+const trainPctLbl=document.getElementById('trainPctLbl');
+const trainBar=document.getElementById('trainBar');
+const testBar=document.getElementById('testBar');
+const trainVal=document.getElementById('trainVal');
+const testVal=document.getElementById('testVal');
+const demoNote=document.getElementById('demoNote');
+
+function runDemo(){
+  const pct=+trainPct.value/100;
+  trainPctLbl.textContent=trainPct.value+'%';
+  // simulate: generate a dataset with a learnable pattern + noise
+  const N=400;
+  const data=[];
+  for(let i=0;i<N;i++){
+    const x=Math.random();
+    const y=0.6*x+0.2+(Math.random()-0.5)*0.5;
+    data.push({x,y});
+  }
+  const nTrain=Math.round(N*pct);
+  const train=data.slice(0,nTrain);
+  const test=data.slice(nTrain);
+  // fit line on train
+  let sx=0,sy=0,sxy=0,sxx=0;
+  for(const p of train){sx+=p.x;sy+=p.y;sxy+=p.x*p.y;sxx+=p.x*p.x;}
+  const denom=nTrain*sxx-sx*sx;
+  let m=0,b=0;
+  if(Math.abs(denom)>1e-9){m=(nTrain*sxy-sx*sy)/denom;b=(sy-m*sx)/nTrain;}
+  // accuracy = fraction of points within a tolerance of the line
+  const tol=0.22;
+  const acc=arr=>arr.filter(p=>Math.abs(p.y-(m*p.x+b))<tol).length/arr.length;
+  const ta=acc(train),te=acc(test);
+  trainVal.textContent=(ta*100).toFixed(0)+'%';
+  testVal.textContent=(te*100).toFixed(0)+'%';
+  trainBar.style.height=(ta*150)+'px';
+  testBar.style.height=(te*150)+'px';
+  if(pct<0.3)demoNote.textContent='With so little training data, the model can barely find the pattern — test accuracy suffers.';
+  else if(pct>0.85)demoNote.textContent='Training on most of the data leaves little to test on, so the test estimate is noisy. 70–80% is a sweet spot.';
+  else demoNote.textContent='With a healthy split, the model learns the pattern and generalizes well to the held-out test data.';
+}
+trainPct.addEventListener('input',runDemo);
+document.getElementById('runDemo').addEventListener('click',runDemo);
+runDemo();
+</script>
+</body>
+</html>

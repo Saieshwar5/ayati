@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ayati-space-title" content="Cloud Computing Explained">
+<meta name="ayati-space-summary" content="An interactive guide to cloud computing: what it is, how it works, service and deployment models, benefits, and real-world examples.">
+<title>IaaS vs PaaS vs SaaS — Cloud Computing</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot">☁</span> Cloud Computing</div>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="models.html" class="active">Models</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="disadvantages.html">Drawbacks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Deep dive · Service models</span>
+    <h1>IaaS vs PaaS vs <span class="grad">SaaS</span></h1>
+    <p class="lede">The three cloud service models differ in one key way: <strong>how much of the stack you manage</strong> versus how much the provider handles. The more the provider manages, the less control — and the less work — you have.</p>
+    <div class="chips">
+      <span class="chip">🎛️ IaaS = control</span>
+      <span class="chip">🚀 PaaS = speed</span>
+      <span class="chip">🖱️ SaaS = convenience</span>
+    </div>
+  </section>
+
+  <!-- Who manages what -->
+  <section class="block">
+    <h2 class="sec">Who manages what?</h2>
+    <p class="sub">The classic way to see the difference is a stack of layers. Each model hands more layers to the provider.</p>
+    <div class="card tablecard">
+      <div class="cmp-table">
+        <div class="row head">
+          <span class="c-layer">Layer</span>
+          <span class="c-onprem">On-premises</span>
+          <span class="c-iaas">IaaS</span>
+          <span class="c-paas">PaaS</span>
+          <span class="c-saas">SaaS</span>
+        </div>
+        <div class="row"><span class="c-layer">Data</span><span class="you">You</span><span class="you">You</span><span class="you">You</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Applications</span><span class="you">You</span><span class="you">You</span><span class="you">You</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Runtime</span><span class="you">You</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Operating system</span><span class="you">You</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Virtualization</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Servers</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Storage</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+        <div class="row"><span class="c-layer">Networking</span><span class="you">You</span><span class="prov">Provider</span><span class="prov">Provider</span><span class="prov">Provider</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="lg you"></i> You manage</span>
+        <span><i class="lg prov"></i> Provider manages</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed model cards with examples -->
+  <section class="block">
+    <h2 class="sec">The three models, concretely</h2>
+    <p class="sub">Each model has real products and real situations where it shines. Tap a tab to explore.</p>
+    <div data-tabs>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="iaas">IaaS</button>
+        <button type="button" class="tab" data-tab="paas">PaaS</button>
+        <button type="button" class="tab" data-tab="saas">SaaS</button>
+      </div>
+
+      <div class="card tab-panel active" data-panel="iaas">
+        <div class="model">
+          <span class="badge b-iaas">I</span>
+          <div>
+            <h3>Infrastructure as a Service</h3>
+            <p>You rent the raw building blocks — virtual machines, storage, and networking — and install everything yourself: the operating system, runtime, and your apps.</p>
+            <p><strong>You manage:</strong> OS, runtime, apps, data. <strong>Provider manages:</strong> servers, storage, networking, data centers.</p>
+          </div>
+        </div>
+        <div class="ex-grid">
+          <div class="ex-card"><span class="ex-ico">🖥️</span><h4>Concrete examples</h4><p>AWS EC2, Microsoft Azure VMs, Google Compute Engine, DigitalOcean Droplets, IBM Cloud Bare Metal.</p></div>
+          <div class="ex-card"><span class="ex-ico">🏗️</span><h4>Real-world use</h4><p>A startup spins up EC2 instances to host a custom web app, choosing their own OS and security setup. Netflix runs much of its streaming infrastructure on AWS EC2.</p></div>
+          <div class="ex-card"><span class="ex-ico">🎯</span><h4>Choose IaaS when…</h4><p>You need full control, run legacy or custom software, have strict compliance needs, or want to build your own platform from scratch.</p></div>
+        </div>
+      </div>
+
+      <div class="card tab-panel" data-panel="paas">
+        <div class="model">
+          <span class="badge b-paas">P</span>
+          <div>
+            <h3>Platform as a Service</h3>
+            <p>A ready-made platform for building and deploying apps. The provider handles servers, OS, and runtime — you just write and ship your code.</p>
+            <p><strong>You manage:</strong> your app and data. <strong>Provider manages:</strong> everything below the app layer.</p>
+          </div>
+        </div>
+        <div class="ex-grid">
+          <div class="ex-card"><span class="ex-ico">🧩</span><h4>Concrete examples</h4><p>Heroku, Google App Engine, AWS Elastic Beanstalk, Microsoft Azure App Service, Salesforce Platform (Force.com).</p></div>
+          <div class="ex-card"><span class="ex-ico">🏗️</span><h4>Real-world use</h4><p>A small team deploys a web app to Heroku with <code>git push</code> — no servers to patch or scale. Instagram started on a PaaS-like setup before moving to IaaS at scale.</p></div>
+          <div class="ex-card"><span class="ex-ico">🎯</span><h4>Choose PaaS when…</h4><p>You want to focus on building features fast, avoid server maintenance, and let the platform auto-scale your app as traffic grows.</p></div>
+        </div>
+      </div>
+
+      <div class="card tab-panel" data-panel="saas">
+        <div class="model">
+          <span class="badge b-saas">S</span>
+          <div>
+            <h3>Software as a Service</h3>
+            <p>Fully finished software you access in a browser or app. You don't manage anything technical — just sign in and use it.</p>
+            <p><strong>You manage:</strong> nothing technical. <strong>Provider manages:</strong> everything.</p>
+          </div>
+        </div>
+        <div class="ex-grid">
+          <div class="ex-card"><span class="ex-ico">📧</span><h4>Concrete examples</h4><p>Gmail, Microsoft 365, Google Docs, Slack, Zoom, Salesforce CRM, Netflix, Dropbox.</p></div>
+          <div class="ex-card"><span class="ex-ico">🏗️</span><h4>Real-world use</h4><p>A company uses Gmail for email, Slack for chat, and Salesforce for sales — no servers, no installs, no updates to manage. Netflix delivers streaming as a SaaS to millions of users.</p></div>
+          <div class="ex-card"><span class="ex-ico">🎯</span><h4>Choose SaaS when…</h4><p>You just need working software with zero maintenance, want to start instantly, and don't need to customize the underlying platform.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decision guidance -->
+  <section class="block">
+    <h2 class="sec">How to choose</h2>
+    <p class="sub">Ask yourself three questions — the answers point you to a model.</p>
+    <div class="flow">
+      <div class="fstep"><span class="fnum">1</span><div><h4>Do you want to build software?</h4><p><strong>No</strong> → use <b>SaaS</b> (just consume finished apps). <strong>Yes</strong> → go to step 2.</p></div></div>
+      <div class="fstep"><span class="fnum">2</span><div><h4>Do you want to manage servers &amp; OS?</h4><p><strong>No</strong> → use <b>PaaS</b> (focus on code, platform handles the rest). <strong>Yes</strong> → go to step 3.</p></div></div>
+      <div class="fstep"><span class="fnum">3</span><div><h4>Do you need full control of the environment?</h4><p><strong>Yes</strong> → use <b>IaaS</b> (rent raw infrastructure, manage everything).</p></div></div>
+    </div>
+    <div class="analogy" style="margin-top:22px">
+      <div class="side"><h4>🍕 Pizza analogy</h4><p><b>IaaS</b> = buy ingredients and cook it yourself. <b>PaaS</b> = order a take-and-bake pizza. <b>SaaS</b> = order a delivered, ready-to-eat pizza.</p></div>
+      <div class="arrow">→</div>
+      <div class="side"><h4>🚗 Car analogy</h4><p><b>IaaS</b> = buy a car and maintain it. <b>PaaS</b> = lease a maintained car. <b>SaaS</b> = take a taxi — just get in and go.</p></div>
+    </div>
+  </section>
+
+  <!-- Deployment models -->
+  <section class="block">
+    <h2 class="sec">Deployment models</h2>
+    <p class="sub">Service models (IaaS/PaaS/SaaS) answer <em>what</em> you use. Deployment models answer <em>where</em> it runs.</p>
+    <div class="card">
+      <div class="dep pub"><h3>☁️ Public cloud</h3><p>Resources owned by a provider and shared by many customers over the internet. Most scalable and cost-efficient.</p></div>
+      <div class="dep pri"><h3>🏢 Private cloud</h3><p>Dedicated infrastructure used by a single organization — more control and privacy, higher cost.</p></div>
+      <div class="dep hyb"><h3>🔀 Hybrid cloud</h3><p>Combines public and private, letting sensitive data stay private while scaling into the public cloud.</p></div>
+      <div class="dep com"><h3>🌐 Community cloud</h3><p>Shared by several organizations with common needs, like government agencies or hospitals.</p></div>
+    </div>
+  </section>
+
+  <section class="block next">
+    <h2>Go deeper</h2>
+    <p>Continue your cloud journey from here.</p>
+    <div class="row">
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="models-example" data-ayati-request="Give me a real-world example of a company using IaaS, PaaS, and SaaS together, and explain how they fit." data-ayati-context="User is comparing IaaS, PaaS, and SaaS on the models page">See a real-world example</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="models-choose" data-ayati-request="Help me decide which cloud service model is right for my project and why." data-ayati-context="User is comparing IaaS, PaaS, and SaaS on the models page">Help me choose a model</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="models-cost" data-ayati-request="Compare the typical costs and pricing models of IaaS, PaaS, and SaaS, and how to estimate them." data-ayati-context="User is comparing IaaS, PaaS, and SaaS on the models page">Compare costs</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>☁️ Cloud Computing Explained</span>
+    <span>Service &amp; deployment models</span>
+  </div>
+</footer>
+
+<a class="prevnav" data-ayati-navigation="previous" href="index.html">← Back to Overview</a>
+
+<button type="button" class="chatbtn" data-ayati-action="chat.open" data-ayati-id="chat-models" data-ayati-context="User is comparing IaaS, PaaS, and SaaS on the models page" data-ayati-placeholder="Ask about cloud service models…">
+  <span class="pulse"></span> Ask about models
+</button>
+
+<script src="./app.js"></script>
+</body>
+</html>

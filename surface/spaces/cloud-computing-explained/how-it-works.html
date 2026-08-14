@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ayati-space-title" content="Cloud Computing Explained">
+<meta name="ayati-space-summary" content="An interactive guide to cloud computing: what it is, how it works, service and deployment models, benefits, and real-world examples.">
+<title>How the Cloud Works — Cloud Computing</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot">☁</span> Cloud Computing</div>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="models.html">Models</a>
+      <a href="how-it-works.html" class="active">How it works</a>
+      <a href="disadvantages.html">Drawbacks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Under the hood</span>
+    <h1>How the cloud <span class="grad">actually works</span></h1>
+    <p class="lede">Behind the friendly interface is a network of physical data centers, virtualization, and clever orchestration. Here's the journey of your request.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">The journey of a request</h2>
+    <p class="sub">When you open an app in the cloud, here's what happens behind the scenes.</p>
+    <div class="grid g3">
+      <div class="benefit"><div class="ico">📱</div><h3>1. You make a request</h3><p>Your device sends a request over the internet to a cloud service.</p></div>
+      <div class="benefit"><div class="ico">🌐</div><h3>2. Routed to a region</h3><p>Traffic is directed to the nearest data center region for low latency.</p></div>
+      <div class="benefit"><div class="ico">🖥️</div><h3>3. Virtual machine runs it</h3><p>A virtual machine on a physical server processes your request.</p></div>
+      <div class="benefit"><div class="ico">💾</div><h3>4. Data is fetched</h3><p>Storage and databases retrieve the needed data.</p></div>
+      <div class="benefit"><div class="ico">📦</div><h3>5. Response returns</h3><p>The result travels back to your device in milliseconds.</p></div>
+      <div class="benefit"><div class="ico">🔁</div><h3>6. Scales as needed</h3><p>More virtual machines spin up automatically if demand spikes.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">The key technology: virtualization</h2>
+    <p class="sub">Virtualization is what makes the cloud possible — it lets one physical server act like many.</p>
+    <div class="analogy">
+      <div class="side">
+        <h4>🖥️ One physical server</h4>
+        <p>A single powerful machine with CPU, memory, and storage.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="side">
+        <h4>🧩 Many virtual machines</h4>
+        <p>A "hypervisor" splits it into isolated virtual machines, each with its own OS and apps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Regions &amp; availability</h2>
+    <p class="sub">Providers build redundancy so your services stay online even if hardware fails.</p>
+    <div class="grid g3">
+      <div class="benefit"><div class="ico">🗺️</div><h3>Regions</h3><p>Independent geographic areas with their own data centers.</p></div>
+      <div class="benefit"><div class="ico">🔄</div><h3>Availability zones</h3><p>Isolated facilities within a region — if one fails, others keep running.</p></div>
+      <div class="benefit"><div class="ico">📡</div><h3>Edge locations</h3><p>Smaller sites close to users that cache content for faster delivery.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Who provides the cloud?</h2>
+    <p class="sub">The major public cloud providers run the infrastructure most of the internet relies on.</p>
+    <div class="grid g3">
+      <div class="benefit"><div class="ico">🟠</div><h3>AWS</h3><p>Amazon Web Services — the largest provider, with the most services.</p></div>
+      <div class="benefit"><div class="ico">🔵</div><h3>Microsoft Azure</h3><p>Strong for enterprises and deep integration with Microsoft tools.</p></div>
+      <div class="benefit"><div class="ico">🟢</div><h3>Google Cloud</h3><p>Known for data analytics, machine learning, and Kubernetes.</p></div>
+    </div>
+  </section>
+
+  <section class="block next">
+    <h2>Keep going</h2>
+    <p>Explore the next layer of cloud computing.</p>
+    <div class="row">
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="how-virtualization" data-ayati-request="Explain virtualization and hypervisors in more detail, and how they enable cloud computing." data-ayati-context="User is on the how-the-cloud-works page">Deeper: virtualization</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="how-serverless" data-ayati-request="Explain serverless computing and how it differs from running virtual machines." data-ayati-context="User is on the how-the-cloud-works page">What is serverless?</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="how-security" data-ayati-request="Explain how cloud providers keep data secure and how the shared responsibility model works." data-ayati-context="User is on the how-the-cloud-works page">Cloud security</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>☁️ Cloud Computing Explained</span>
+    <span>How the cloud works</span>
+  </div>
+</footer>
+
+<a class="prevnav" data-ayati-navigation="previous" href="models.html">← Back to Models</a>
+
+<button type="button" class="chatbtn" data-ayati-action="chat.open" data-ayati-id="chat-how" data-ayati-context="User is on the how-the-cloud-works page" data-ayati-placeholder="Ask how the cloud works…">
+  <span class="pulse"></span> Ask how it works
+</button>
+
+<script src="./app.js"></script>
+</body>
+</html>

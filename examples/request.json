@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "run_id": "example-run",
+  "prompt": "Express a clear visual explanation of the four seasons.",
+  "workspace": "/absolute/path/to/plain-surface"
+}

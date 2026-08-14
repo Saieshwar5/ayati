@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ayati-space-title" content="Cloud Computing Explained">
+<meta name="ayati-space-summary" content="An interactive guide to cloud computing: what it is, how it works, service and deployment models, benefits, and real-world examples.">
+<title>Disadvantages of the Cloud — Cloud Computing</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot">☁</span> Cloud Computing</div>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="models.html">Models</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="disadvantages.html" class="active">Drawbacks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">The honest side · Trade-offs</span>
+    <h1>Disadvantages of <span class="grad">the cloud</span></h1>
+    <p class="lede">The cloud is powerful, but it isn't perfect. Before you move everything online, it's worth knowing the real downsides — from surprise bills to losing control of your data.</p>
+    <div class="chips">
+      <span class="chip">💸 Hidden costs</span>
+      <span class="chip">🔌 Downtime</span>
+      <span class="chip">🔐 Security risk</span>
+      <span class="chip">🔗 Vendor lock-in</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">The main drawbacks</h2>
+    <p class="sub">Tap each card to see the full picture and how to reduce the risk.</p>
+    <div class="grid g2">
+      <details class="card">
+        <summary>💸 Unexpected costs</summary>
+        <p>Pay-as-you-go sounds cheap, but bills can balloon fast. Idle servers, forgotten resources, data-transfer fees, and over-provisioning quietly add up. Many teams get a shocking first invoice.</p>
+        <p><strong>Mitigate:</strong> set budgets and alerts, turn off unused resources, and use cost-monitoring tools.</p>
+      </details>
+      <details class="card">
+        <summary>🔌 Downtime &amp; outages</summary>
+        <p>When a provider's data center goes down, so does your service — and you can't fix it yourself. Even the biggest clouds (AWS, Azure, Google) have had major outages that took apps offline for hours.</p>
+        <p><strong>Mitigate:</strong> design for multi-region redundancy and have a fallback plan.</p>
+      </details>
+      <details class="card">
+        <summary>🔐 Security &amp; privacy</summary>
+        <p>Your data lives on someone else's servers. Misconfigured storage, weak access controls, and shared infrastructure create attack surfaces. You also depend on the provider's security practices.</p>
+        <p><strong>Mitigate:</strong> encrypt data, use strong identity controls, and follow the shared-responsibility model.</p>
+      </details>
+      <details class="card">
+        <summary>🔗 Vendor lock-in</summary>
+        <p>Once you build on one provider's services, moving to another is painful and expensive. Proprietary APIs and tools make it hard to switch, giving the provider pricing power over you.</p>
+        <p><strong>Mitigate:</strong> prefer open standards and portable tools, and plan an exit strategy early.</p>
+      </details>
+      <details class="card">
+        <summary>🌐 Internet dependency</summary>
+        <p>The cloud is only as good as your connection. Slow or unreliable internet means slow or unavailable apps. Offline work is hard, and latency can hurt performance for far-away users.</p>
+        <p><strong>Mitigate:</strong> use edge locations, caching, and offline-capable designs where possible.</p>
+      </details>
+      <details class="card">
+        <summary>⚖️ Less control &amp; compliance</summary>
+        <p>You hand over control of hardware, updates, and sometimes data location. Strict regulations (healthcare, finance, government) may restrict where data can live, complicating cloud use.</p>
+        <p><strong>Mitigate:</strong> choose regions carefully and review compliance certifications.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Cloud vs. on-premises at a glance</h2>
+    <p class="sub">A quick comparison of where each approach tends to win.</p>
+    <div class="card">
+      <div class="dep pub"><h3>☁️ Cloud wins</h3><p>Lower startup cost, instant scale, global reach, automatic updates, no hardware to maintain.</p></div>
+      <div class="dep pri"><h3>🏢 On-premises wins</h3><p>Full control, predictable long-term cost, data stays in-house, no internet dependency, easier strict compliance.</p></div>
+      <div class="dep hyb"><h3>🔀 The smart middle ground</h3><p>Many organizations use a hybrid approach — keep sensitive data on-premises and scale the rest into the cloud.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Is the cloud still worth it?</h2>
+    <p class="sub">Usually, yes — but it depends on your situation.</p>
+    <div class="def">
+      <span class="ico">🧭</span>
+      <p><strong>The takeaway:</strong> the cloud's disadvantages are mostly about <em>management, cost discipline, and control</em> — not about the technology being bad. For most startups and growing businesses, the benefits outweigh the risks. The key is going in with your eyes open.</p>
+    </div>
+  </section>
+
+  <section class="block next">
+    <h2>Keep exploring</h2>
+    <p>Balance the downsides with the upsides, or dig into a specific concern.</p>
+    <div class="row">
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="drawbacks-benefits" data-ayati-request="Compare the main benefits and disadvantages of cloud computing side by side, and help me decide if the cloud is right for my situation." data-ayati-context="User is learning about cloud disadvantages on the drawbacks page">Weigh benefits vs. drawbacks</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="drawbacks-cost" data-ayati-request="Explain how to avoid unexpected cloud costs and keep cloud bills under control with practical tips." data-ayati-context="User is learning about cloud disadvantages on the drawbacks page">Avoid surprise cloud bills</button>
+      <button type="button" data-ayati-action="agent.request" data-ayati-id="drawbacks-security" data-ayati-request="Explain the main cloud security risks and how to protect data when using a public cloud provider." data-ayati-context="User is learning about cloud disadvantages on the drawbacks page">Understand cloud security risks</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>☁️ Cloud Computing Explained</span>
+    <span>Disadvantages of the cloud</span>
+  </div>
+</footer>
+
+<a class="prevnav" data-ayati-navigation="previous" href="index.html">← Back to Overview</a>
+
+<button type="button" class="chatbtn" data-ayati-action="chat.open" data-ayati-id="chat-drawbacks" data-ayati-context="User is on the cloud disadvantages page" data-ayati-placeholder="Ask about cloud downsides…">
+  <span class="pulse"></span> Ask about drawbacks
+</button>
+
+<script src="./app.js"></script>
+</body>
+</html>
